@@ -1,0 +1,6 @@
+{
+  "name": "VASTRA MAHAL",
+  "description": "Elegance in Every Thread. A luxury-modern Indian fashion boutique in Balaghat, Madhya Pradesh offering handwoven Sarees, Women's Wear, Men's Wear, and Kids' Wear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

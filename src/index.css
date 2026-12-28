@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-burgundy: #501b32;
+  --color-champagne-gold: #d5b47a;
+  --color-soft-ivory: #faf6f0;
+  --color-charcoal: #29252a;
+
+  --color-primary: #501b32;
+  --color-on-primary: #faf6f0;
+  --color-primary-container: #f5dde4;
+  --color-on-primary-container: #39081f;
+  --color-primary-hover: #6e344b;
+
+  --color-accent: #d5b47a;
+  --color-on-accent: #29252a;
+  --color-accent-container: #f7eedc;
+  --color-on-accent-container: #412d00;
+
+  --color-surface: #faf6f0;
+  --color-surface-container-low: #f5efe6;
+  --color-surface-container: #efe7dc;
+  --color-surface-container-high: #e6ddd0;
+  --color-surface-card: #ffffff;
+
+  --color-on-surface: #29252a;
+  --color-on-surface-variant: #4a454b;
+  --color-on-surface-muted: #625d62;
+
+  --color-outline: #b0a9af;
+  --color-outline-variant: #ddd4c8;
+
+  --color-success: #235026;
+  --color-on-success: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-label: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: var(--color-primary);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-hero-1 {
+  animation: fadeSlideUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.animate-hero-2 {
+  animation: fadeSlideUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-hero-3 {
+  animation: fadeSlideUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.parallax-stage {
+  perspective: 1200px;
+}
+
+.parallax-layer {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-drawer-in,
+  .animate-modal-in {
+    animation: none !important;
+  }
+  .parallax-layer {
+    transition: none !important;
+    transform: none !important;
+  }
+}
